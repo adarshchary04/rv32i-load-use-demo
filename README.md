@@ -4,7 +4,7 @@ Phase I M.Tech dissertation prototype. This project adapts an existing five-stag
 
 ## Module hierarchy
 
-Both RTL versions are currently single-file builds. This is a map of modules, not a list of separate source files.
+The [baseline](rtl/baseline/risc_v_bl.v) and [LW-mitigated RTL](rtl/lw-mitigated/risc_v_lw.v) are separate single-file builds. Both define `Pipeline_top`; do not compile them together. The map below shows modules, not separate source files.
 
 ```text
 Pipeline_top
@@ -53,5 +53,5 @@ The ASIC figures are 45 nm synthesis estimates, not silicon measurements. The Vi
 ## Reference and release checks
 
 - Kumar and Ray, [Micro-Architecture of LW Driven Bubble-Free Five-Stage Pipelined RISC-V Processor Core](https://xplorestaging.ieee.org/document/11240208).
-- Add the source repository and its license before distributing reused RTL.
-- Confirm the exact simulation project and initialization before publishing run instructions. In particular, the examples as shown use address 2 for `LW` and `SW`; the demo alone does not establish architectural misalignment behavior.
+- Upstream RTL: [Navnofficial/rv32i-5stage-core](https://github.com/Navnofficial/rv32i-5stage-core). The upstream [Apache 2.0 license](LICENSE) is retained; modified source files carry provenance notices.
+- The baseline RTL takes instructions on an external `InstrF` port; the archived LW-mitigated RTL reads a ROM initialization file. This repository does not yet include the exact simulation harness or initialization files. The archived optimized source is not independently matched to the Genus synthesis run. In particular, the examples as shown use address 2 for `LW` and `SW`; the demo alone does not establish architectural misalignment behavior.
