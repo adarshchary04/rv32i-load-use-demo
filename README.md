@@ -38,7 +38,15 @@ Both screenshots show the same sequence. At 65 ns, the baseline asserts `StallF`
 
 ![Modified timeline](results/lw-mitigated-timeline.png)
 
-[Baseline Vivado waveform](results/baseline-waveform.png) | [LW-mitigated Vivado waveform](results/lw-mitigated-waveform.png)
+### Vivado waveforms
+
+**Baseline**
+
+![Baseline Vivado waveform](results/baseline-waveform.png)
+
+**LW-mitigated**
+
+![LW-mitigated Vivado waveform](results/lw-mitigated-waveform.png)
 
 ## Results
 
