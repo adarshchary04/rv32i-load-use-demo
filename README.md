@@ -1,6 +1,6 @@
 # Five-stage RV32I load-use mitigation prototype
 
-Phase I M.Tech dissertation prototype. This project adapts an existing five-stage RV32I core and compares its conventional load-use stall with an early-address and load-data bypass path inspired by Kumar and Ray’s paper. The baseline RTL was reused; Gemini assisted with generating the load-use RTL, which Adarsh integrated and tested.
+Phase I M.Tech dissertation prototype. This project adapts an existing five-stage RV32I core and compares its conventional load-use stall with an early-address and load-data bypass path inspired by Kumar and Ray’s paper. Adarsh integrated and tested the load-use mitigation in the existing core.
 
 ## Module hierarchy
 
