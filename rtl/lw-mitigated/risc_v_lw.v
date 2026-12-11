@@ -1,8 +1,5 @@
-// Adapted from Navnofficial/rv32i-5stage-core under Apache-2.0.
-// Upstream: https://github.com/Navnofficial/rv32i-5stage-core
-// See the repository LICENSE for the upstream license terms.
-// Modified snapshot: early load address and data bypass. Integrated by Adarsh.
-// The ROM initialization path was made relative for this copy; supply memfile.hex for simulation.
+// Upstream: https://github.com/Navnofficial/rv32i-5stage-core (Apache-2.0; see LICENSE).
+// Modified: early load address and data bypass; relative ROM path (memfile.hex).
 
 module Pipeline_top(
     input  clk,
