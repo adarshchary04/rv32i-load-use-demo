@@ -4,7 +4,7 @@ Phase I M.Tech dissertation prototype. This project adapts an existing five-stag
 
 ## Module hierarchy
 
-The [baseline](rtl/baseline/risc_v_bl.v) and [LW-mitigated RTL](rtl/lw-mitigated/risc_v_lw.v) are separate single-file builds. Both define `Pipeline_top`; do not compile them together. The map below shows modules, not separate source files.
+The [LW-mitigated RTL](rtl/lw-mitigated/risc_v_lw.v) is the project’s single-file build. The module map below describes the design, not separate source files. The conventional baseline is shown in the recorded comparison only; its RTL is not bundled in the current files.
 
 ```text
 Pipeline_top
@@ -51,10 +51,9 @@ Both screenshots show the same sequence. At 65 ns, the baseline asserts `StallF`
 ## Simulation files
 
 - Shared instruction image: [`sim/memfile.hex`](sim/memfile.hex).
-- Baseline: use [`sim/tb_baseline.v`](sim/tb_baseline.v) with `rtl/baseline/risc_v_bl.v`. The testbench connects the archived baseline's external instruction ports to the shared memory image. The [original baseline testbench](sim/original/tb_baseline.v) is kept for reference and should not be compiled alongside the adapted copy.
 - LW-mitigated: use [`sim/tb_lw_mitigated.v`](sim/tb_lw_mitigated.v) with `rtl/lw-mitigated/risc_v_lw.v`.
 
-Run the builds separately and set `tb_Pipeline_top` as the simulation top. Make `memfile.hex` available in the simulator’s working directory (in Vivado, add it as a simulation source and check that it is copied to the simulation run directory). The screenshots above document the original Vivado runs; the adapted baseline testbench has not been rerun here.
+Set `tb_Pipeline_top` as the simulation top for the modified build. Make `memfile.hex` available in the simulator’s working directory (in Vivado, add it as a simulation source and check that it is copied to the simulation run directory). The screenshots above document the original Vivado runs.
 
 ## Results
 
@@ -70,4 +69,4 @@ The ASIC figures are 45 nm synthesis estimates, not silicon measurements. The Vi
 
 - Kumar and Ray, [Micro-Architecture of LW Driven Bubble-Free Five-Stage Pipelined RISC-V Processor Core](https://doi.org/10.1109/TCSI.2025.3629838). See also the [author-uploaded full text](https://www.researchgate.net/publication/397519164_Micro-Architecture_of_LW_Driven_Bubble-Free_Five-Stage_Pipelined_RISC-V_Processor_Core_for_Energy_Constraint_Low-End_Application).
 - Upstream RTL: [Navnofficial/rv32i-5stage-core](https://github.com/Navnofficial/rv32i-5stage-core). The upstream [Apache 2.0 license](LICENSE) is retained; modified source files carry provenance notices.
-- The baseline RTL takes instructions on an external `InstrF` port; the archived LW-mitigated RTL reads a ROM initialization file. The archived optimized source is not independently matched to the Genus synthesis run. In particular, the examples as shown use address 2 for `LW` and `SW`; the demo alone does not establish architectural misalignment behavior.
+- The LW-mitigated RTL reads a ROM initialization file. The archived optimized source is not independently matched to the Genus synthesis run. In particular, the examples as shown use address 2 for `LW` and `SW`; the demo alone does not establish architectural misalignment behavior.
