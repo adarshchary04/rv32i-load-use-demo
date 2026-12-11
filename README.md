@@ -60,6 +60,6 @@ The ASIC figures are 45 nm synthesis estimates, not silicon measurements. The Vi
 
 ## Reference and release checks
 
-- Kumar and Ray, [Micro-Architecture of LW Driven Bubble-Free Five-Stage Pipelined RISC-V Processor Core](https://xplorestaging.ieee.org/document/11240208).
+- Kumar and Ray, [Micro-Architecture of LW Driven Bubble-Free Five-Stage Pipelined RISC-V Processor Core](https://doi.org/10.1109/TCSI.2025.3629838). See also the [author-uploaded full text](https://www.researchgate.net/publication/397519164_Micro-Architecture_of_LW_Driven_Bubble-Free_Five-Stage_Pipelined_RISC-V_Processor_Core_for_Energy_Constraint_Low-End_Application).
 - Upstream RTL: [Navnofficial/rv32i-5stage-core](https://github.com/Navnofficial/rv32i-5stage-core). The upstream [Apache 2.0 license](LICENSE) is retained; modified source files carry provenance notices.
 - The baseline RTL takes instructions on an external `InstrF` port; the archived LW-mitigated RTL reads a ROM initialization file. This repository does not yet include the exact simulation harness or initialization files. The archived optimized source is not independently matched to the Genus synthesis run. In particular, the examples as shown use address 2 for `LW` and `SW`; the demo alone does not establish architectural misalignment behavior.
