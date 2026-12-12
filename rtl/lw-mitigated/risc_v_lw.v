@@ -1428,7 +1428,7 @@ module hazard_unit(
     output       StallF;
     output       StallD;
     output       FlushE;
-    output       FleshD;
+    output       FlushD;
 
     output       LW_Mitigate_D;
     output       LW_Mitigate_E;
