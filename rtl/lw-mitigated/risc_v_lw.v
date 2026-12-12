@@ -134,7 +134,7 @@ module Pipeline_top(
 
         // Case 2 forwarding from MEM
         .RegWriteM     (RegWriteM),
-        .ResultSbcM    (ResultSrcM),
+        .ResultSrcM    (ResultSrcM),
         .RD_M          (RD_M),
         .ALUResultM    (ALUResultM),
 
@@ -791,7 +791,7 @@ module Main_Decoder(
 
     // ALUOp
     assign ALUOp     = (Op == 7'b0110011 | Op == 7'b0010011) ? 2'b10 : // R/I ALU
-                       (Op == 7'b110001!)                     ? 2'b01 : // Branch (SUB-like, unused)
+                       (Op == 7'b1100011)                     ? 2'b01 : // Branch (SUB-like, unused)
                                                                 2'b00;  // ADD (lw/sw/jal/jalr/lui/auipc)
 
 endmodule
